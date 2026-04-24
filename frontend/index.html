@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SAINTMLEUX</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>SAINTMLEUX</h1>
+      <div class="header-actions">
+        <button onclick="abrirModal()">+ Novo Look</button>
+      </div>
+      <nav>
+        <a href="#banner">Home</a>
+        <a href="#produtos">Produtos</a>
+      </nav>
+    </header>
+
+    <section class="banner">
+      <div class="banner-content">
+        <h2>SAINTMLEUX</h2>
+        <p>Elegância que permanece.</p>
+        <div class="buttons">
+          <button class="btn">Comprar</button>
+          <button class="btn">Ver coleção</button>
+        </div>
+      </div>
+    </section>
+
+    <main id="lista-looks"></main>
+
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <h2>Novo Look</h2>
+
+        <input type="text" id="nome" placeholder="Nome do Look" />
+
+        <input type="text" id="marca" placeholder="Marca" />
+
+        <select id="categoria">
+          <option value="">Selecione a categoria</option>
+          <option value="VERÂO">Verão</option>
+          <option value="INVERNO">Inverno</option>
+          <option value="PRIMAVERA">Primavera</option>
+          <option value="OUTONO">Outono</option>
+        </select>
+
+        <input type="text" id="img" placeholder="URL da imagem" />
+
+        <input type="number" step="0.01" id="preco" placeholder="Preço" />
+
+        <div class="modal-buttons">
+          <button onclick="salvarLook()">Salvar</button>
+          <button onclick="fecharModal()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <footer>
+      <p>© 2026 Maria Eduarda Urbano</p>
+    </footer>
+  </body>
+</html>

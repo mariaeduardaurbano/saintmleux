@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poiret+One&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+/* reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  }
+
+:root {
+--cor-fundo: #f7e9ea;
+--cor-primaria: #e8cfd1;
+--cor-secundaria: #d9a5a9;
+--cor-texto: #333;
+--cor-texto-claro: #777;
+--cor-branco: #ffffff;
+}
+
+body {
+background-color: var(--cor-fundo);
+color: var(--cor-texto);
+}
+
+header {
+  background-color: var(--cor-primaria);
+  padding: 15px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+margin: 0 10px;
+text-decoration: none;
+color: var(--cor-texto);
+font-size: 14px;
+transition: 0.3s;
+}
+
+nav a:hover {
+color: var(--cor-secundaria);
+}
+
+.header-actions {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.header-actions button {
+background: var(--cor-secundaria);
+color: var(--cor-branco);
+border: none;
+padding: 10px 14px;
+border-radius: 10px;
+cursor: pointer;
+transition: 0.3s;
+}
+
+.header-actions button:hover {
+transform: scale(1.05);
+background: #c88f94;
+}
+
+.banner {
+background-image: url(assets/banner.jpg);
+background-size: cover;
+background-position: top;
+height: 350px;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.banner-content {
+background-color: rgba(255,255,255,0.6);
+padding: 25px;
+border-radius: 10px;
+text-align: center;
+}
+
+.banner h2 {
+font-size: 28px;
+margin-bottom: 10px;
+}
+
+.banner p {
+margin-bottom: 20px;
+}
+
+.buttons {
+display: flex;
+justify-content: center;
+gap: 10px;
+}
+
+.btn {
+padding: 10px 20px;
+border: none;
+background-color: var(--cor-secundaria);
+color: var(--cor-branco);
+border-radius: 6px;
+cursor: pointer;
+transition: 0.3s;
+}
+
+.btn:hover {
+background-color: #c88f94;
+}
+
+main {
+padding: 20px;
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+gap: 20px;
+}
+
+.card {
+background: var(--cor-branco);
+border-radius: 12px;
+overflow: hidden;
+box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+display: flex;
+flex-direction: column;
+transition: 0.3s;
+}
+
+.card:hover {
+transform: translateY(-6px);
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain; /* Mantem a imagem nas proporções originais*/
+  background-color: #ffffff;
+  border-radius: 10px;
+}
+
+.card h3 {
+font-size: 18px;
+margin: 10px 12px 5px;
+}
+
+.card p {
+font-size: 14px;
+margin: 3px 12px;
+color: var(--cor-texto-claro);
+}
+
+.card button {
+margin: 12px;
+padding: 8px;
+border: none;
+border-radius: 8px;
+background: var(--cor-secundaria);
+color: white;
+cursor: pointer;
+transition: 0.3s;
+}
+
+.card button:hover {
+background: #c88f94;
+}
+
+.modal {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.5);
+justify-content: center;
+align-items: center;
+}
+
+.modal-content {
+background: var(--cor-branco);
+width: 340px;
+padding: 20px;
+border-radius: 14px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+animation: fadeIn 0.2s ease-in-out;
+}
+
+.modal-content input,
+.modal-content select {
+padding: 10px;
+border-radius: 8px;
+border: 1px solid #ddd;
+outline: none;
+transition: 0.2s;
+}
+
+.modal-content input:focus,
+.modal-content select:focus {
+border-color: var(--cor-secundaria);
+}
+
+.modal-buttons {
+display: flex;
+gap: 10px;
+margin-top: 10px;
+}
+
+.modal-buttons button {
+flex: 1;
+padding: 10px;
+border-radius: 10px;
+border: none;
+cursor: pointer;
+transition: 0.3s;
+font-weight: 500;
+}
+
+.modal-buttons button:first-child {
+background: var(--cor-secundaria);
+color: white;
+}
+
+.modal-buttons button:first-child:hover {
+background: #c88f94;
+}
+
+.modal-buttons button:last-child {
+background: transparent;
+border: 1px solid var(--cor-secundaria);
+color: var(--cor-secundaria);
+}
+
+.modal-buttons button:last-child:hover {
+background: var(--cor-secundaria);
+color: white;
+}
+
+@keyframes fadeIn {
+from {
+transform: scale(0.95);
+opacity: 0;
+}
+to {
+transform: scale(1);
+opacity: 1;
+}
+}
+
+@media (max-width: 600px) {
+header {
+grid-template-columns: 1fr;
+gap: 10px;
+text-align: center;
+}
+
+.header-actions {
+justify-self: center;
+}
+
+.modal-content {
+width: 90%;
+}
+}
+
+footer {
+text-align: center;
+padding: 15px;
+background-color: var(--cor-primaria);
+margin-top: 20px;
+}
